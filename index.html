@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>チーム名メーカー</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="app-card" aria-labelledby="app-title">
+        <header class="card-header">
+          <h1 id="app-title">チーム名メーカー</h1>
+          <p class="lead">
+            雰囲気とスタイルを選んで、ぴったりのチーム名をAIに考えてもらいましょう。
+          </p>
+        </header>
+
+        <form id="team-form" class="form" autocomplete="off">
+          <fieldset class="form-grid">
+            <legend class="sr-only">生成設定</legend>
+
+            <label class="form-field">
+              <span class="label">雰囲気</span>
+              <select id="tone" name="tone" required>
+                <option value="かっこいい">かっこいい</option>
+                <option value="かわいい">かわいい</option>
+                <option value="中二系">中二系</option>
+                <option value="ネタ系">ネタ系</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span class="label">スタイル</span>
+              <select id="style" name="style" required>
+                <option value="英語">英語</option>
+                <option value="カタカナ">カタカナ</option>
+                <option value="和風">和風</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span class="label">名前の個数</span>
+              <input
+                id="count"
+                name="count"
+                type="number"
+                min="1"
+                max="5"
+                value="3"
+                required
+              />
+            </label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">生成</button>
+            <button type="button" id="regenerate" class="btn btn-secondary" disabled>
+              再生成
+            </button>
+          </div>
+        </form>
+
+        <section class="results" aria-live="polite">
+          <h2 class="results-title">生成されたチーム名</h2>
+          <div id="results-content" class="results-content">
+            <p class="placeholder">まだ生成していません。設定を入力して「生成」を押してください。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="team-template">
+      <ol class="team-list"></ol>
+    </template>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
